@@ -32,6 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.big{padding:13px 22px;font-size:16px}
+.btn.sm{padding:7px 14px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 
 /* work area */
@@ -130,7 +131,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
 .note{margin:14px 0 0;color:var(--mute);font-size:12.5px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.brand b{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.brand b{font-size:17px}.brand svg{display:none}.brand span{display:none}.top .btn.primary{padding:9px 13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cof{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.cof:hover{border-color:var(--accent)}
+@media (max-width:520px){.cof span{display:none}.cof{padding:9px 11px}}
+.cofbox{text-align:center}
+.cofbox .cup{width:54px;height:54px;border-radius:50%;margin:2px auto 10px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel-2));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.cofbox p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.55}
+.numrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:14px;padding:12px 14px;margin:14px 0 12px}
+.numrow b{font-size:22px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.cofsteps{text-align:left;margin:12px 0 0;padding-left:20px;color:var(--text);font-size:14px;line-height:1.7}
+.cofln{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.cofln:hover{color:var(--accent)}
+
 </style>
 
 <div class="shell">
@@ -139,10 +154,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
       <svg viewBox="-20 -20 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><ellipse rx="3.6" ry="13"/><ellipse rx="3.6" ry="13" transform="rotate(45)"/><ellipse rx="3.6" ry="13" transform="rotate(90)"/><ellipse rx="3.6" ry="13" transform="rotate(135)"/><circle r="6.5" stroke-opacity=".5"/></g><circle r="1.8" fill="currentColor"/></svg>
       <div><b>Rotno Mandala Studio</b><span>আঙুলে আঁকুন, ৪কে-তে সেভ করুন</span></div>
     </div>
+    <div class="topact">
+    <button class="btn cof" id="cofBtn" type="button" aria-label="Buy me a coffee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span>কফি</span></button>
     <button class="btn primary" id="saveBtn" type="button">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
       ৪কে সেভ
     </button>
+    </div>
   </header>
 
   <main class="work">
@@ -231,6 +249,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
       <button class="btn primary big" id="dlBtn" type="button" hidden>ডাউনলোড করুন</button>
     </div>
     <p class="note">ছবিটা আপনার ডিভাইসেই তৈরি হয়। আঁকা স্ট্রোকগুলো সরাসরি ৪কে রেজোলিউশনে আবার আঁকা হয়, ছোট ছবি টেনে বড় করা হয় না। তাই লাইন আর গ্লো একদম ধারালো থাকে।</p>
+    <button class="cofln" id="cofLink" type="button">ভালো লাগলে এক কাপ কফি খাওয়ান ☕</button>
+  </div>
+</div>
+<div class="modal" id="cofModal" hidden role="dialog" aria-modal="true" aria-labelledby="cofTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="cofTitle">Buy me a coffee</h2><button class="x" id="cofClose" type="button" aria-label="বন্ধ করুন">×</button></div>
+    <div class="cofbox">
+      <div class="cup"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></div>
+      <p>টুলটা ফ্রি। ভালো লাগলে এক কাপ কফির দাম পাঠিয়ে পাশে থাকতে পারেন। এতে আরও নতুন ব্রাশ আর ফিচার যোগ করতে উৎসাহ পাই।</p>
+      <div class="numrow"><b id="cofNum">01965911606</b><button class="btn sm" id="cofCopy" type="button">কপি</button></div>
+      <ol class="cofsteps"><li>bKash অ্যাপে <b>Send Money</b> বেছে নিন।</li><li>উপরের নম্বরে নিজের ইচ্ছামতো টাকা পাঠান।</li></ol>
+      <p style="margin:14px 0 0;font-size:13px">ধন্যবাদ, আপনার সাপোর্ট আমার কাছে অনেক দামি। 💛</p>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -303,6 +334,7 @@ const KEY='rotno-mandala-v1';
 /* ---------- state ---------- */
 let cfg={ver:2,color:'#ffd21f',cmode:'gradient',pal:0,brush:'ribbon',size:30,glow:60,opacity:100,n:8,mirror:true,dust:false,bg:'black',bgCustom:'#14102a',stars:false,guide:true,hue:20,sizeId:'sq',fmt:'jpg',zoom:100};
 let strokes=[],hist=[[]],hi=0,cur=null,redoReady=false;
+let gateOk=()=>true;
 
 /* ---------- geometry ---------- */
 const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -355,23 +387,32 @@ function buildPasses(st,g,live){
   const W=st.size*0.00035,gl=st.glow/50,m=g.m,out=[];
   const add=(path,alpha,core,glow)=>{const a=glow?alpha*gl:alpha;if(a>.002)out.push({path,alpha:a,core})};
   const wide=(k)=>(0.55+0.45*gl)*k;
+  /* soft halo: many thin layers whose alpha falls off smoothly, so there are no hard glow rings */
+  const STEPS=live?5:11;
+  const soft=(mk,lo,hi,A,steps,glow)=>{steps=steps||STEPS;const C=k=>A*Math.pow(Math.max(0,1-(k-.5)/steps),2);for(let k=steps;k>=1;k--)add(mk(lo+(hi-lo)*k/steps),C(k)-C(k+1),0,glow)};
+  const rib=(h)=>k=>ribbonPath(g,h,k);
   const hwR=new Array(m);
   for(let i=0;i<m;i++)hwR[i]=W*taper(g.T[i])*(0.55+0.65*g.PR[i]);
   switch(st.brush){
     case'ribbon':{
-      [[3.4,.035,0,1],[2.2,.055,0,1],[1.45,.1,0,1],[.9,.22,0,0],[.4,.55,1,0]].forEach(([mu,a,c,gw])=>add(ribbonPath(g,hwR,gw?wide(mu):mu),a,c,gw));
+      soft(rib(hwR),.85,wide(3.6),.2,STEPS,1);
+      soft(rib(hwR),.4,1,.24,6,0);
+      add(ribbonPath(g,hwR,.4),.55,1,0);
       break;}
     case'neon':{
       const hw=hwR.map(v=>v*.8);
-      [[4.5,.03,0,1],[3,.05,0,1],[2,.09,0,1],[1.3,.45,0,0],[.55,.9,1,0]].forEach(([mu,a,c,gw])=>add(ribbonPath(g,hw,gw?wide(mu):mu),a,c,gw));
+      soft(rib(hw),1.1,wide(4.8),.19,STEPS,1);
+      soft(rib(hw),.55,1.3,.45,6,0);
+      add(ribbonPath(g,hw,.55),.9,1,0);
       break;}
     case'fine':{
       const hw=new Array(m);for(let i=0;i<m;i++)hw[i]=W*.38*taper(g.T[i],.1,.2)*(0.7+0.4*g.PR[i]);
-      [[5,.03,0,1],[2.4,.09,0,1],[1,.55,0,0],[.45,.7,1,0]].forEach(([mu,a,c,gw])=>add(ribbonPath(g,hw,gw?wide(mu):mu),a,c,gw));
+      soft(rib(hw),1,wide(5.2),.12,STEPS,1);
+      add(ribbonPath(g,hw,1),.55,0,0);add(ribbonPath(g,hw,.45),.7,1,0);
       break;}
     case'silk':{
       const rr=mulberry(st.seed+11),K=7;
-      add(ribbonPath(g,hwR,wide(2.4)),.05,0,1);
+      soft(rib(hwR),.9,wide(2.7),.06,STEPS,1);
       for(let s=0;s<K;s++){
         const fq=1.2+rr()*2.2,ph=rr()*TAU,amp=W*(1.6+rr()*2.6);
         const off=new Array(m),hw=new Array(m);
@@ -383,13 +424,13 @@ function buildPasses(st,g,live){
       const sp=W*2.7,cnt=Math.max(1,Math.floor(g.L/sp)),pts=[];
       for(let c=0;c<=cnt;c++){const i=Math.round(c/cnt*(m-1));pts.push([g.X[i],g.Y[i],W*1.05*Math.pow(taper(g.T[i],.12,.25),.6)*(.7+.5*g.PR[i])])}
       const mk=k=>{const p=new Path2D();for(const[x,y,r]of pts){p.moveTo(x+r*k,y);p.arc(x,y,r*k,0,TAU)}return p};
-      add(mk(2.6),.05,0,1);add(mk(1.5),.1,0,1);add(mk(1),.55,0,0);add(mk(.45),.85,1,0);
+      soft(mk,1,2.8,.15,8,1);add(mk(1),.55,0,0);add(mk(.45),.85,1,0);
       break;}
     case'dust':{
       const rr=mulberry(st.seed+5),cnt=Math.min(live?300:900,Math.floor(g.L/.0045)+12),pts=[];
       for(let c=0;c<cnt;c++){const i=Math.floor(rr()*(m-1)),sp=(rr()+rr()+rr()-1.5)*W*3.2,r=(.12+rr()*rr()*1.3)*W*.9*(.4+taper(g.T[i],.1,.2));pts.push([g.X[i]+g.NX[i]*sp,g.Y[i]+g.NY[i]*sp,r])}
       const mk=k=>{const p=new Path2D();for(const[x,y,r]of pts){p.moveTo(x+r*k,y);p.arc(x,y,r*k,0,TAU)}return p};
-      add(mk(2.6),.06,0,1);add(mk(1),.6,0,0);add(mk(.5),.85,1,0);
+      soft(mk,1,2.8,.06,6,1);add(mk(1),.6,0,0);add(mk(.5),.85,1,0);
       break;}
     case'star':{
       const pts=[],hair=new Array(m);
@@ -397,7 +438,7 @@ function buildPasses(st,g,live){
       const mk=k=>{const p=new Path2D();for(const[x,y,r]of pts)starPath(p,x,y,r*k);return p};
       for(let i=0;i<m;i++)hair[i]=W*.1*taper(g.T[i]);
       add(ribbonPath(g,hair,1),.3,1,0);
-      add(mk(2),.05,0,1);add(mk(1.3),.09,0,1);add(mk(1),.6,0,0);add(mk(.4),.9,1,0);
+      soft(mk,1,2.1,.14,7,1);add(mk(1),.6,0,0);add(mk(.4),.9,1,0);
       break;}
     case'petal':{
       const rx=W*3.4,ry=W*1.15,rec=[],hair=new Array(m);
@@ -405,13 +446,13 @@ function buildPasses(st,g,live){
       const mk=k=>{const p=new Path2D();for(const[x,y,nx,ny,s]of rec){const rot=Math.atan2(ny,nx);for(const sd of[1,-1]){const cx=x+nx*rx*s*.95*sd,cy=y+ny*rx*s*.95*sd;p.moveTo(cx+Math.cos(rot)*rx*s*k,cy+Math.sin(rot)*rx*s*k);p.ellipse(cx,cy,rx*s*k,ry*s*k,rot,0,TAU)}}return p};
       for(let i=0;i<m;i++)hair[i]=W*.12*taper(g.T[i]);
       add(ribbonPath(g,hair,1),.4,1,0);
-      add(mk(1.5),.045,0,1);add(mk(1),.32,0,0);add(mk(.55),.45,1,0);
+      soft(mk,1,1.6,.05,6,1);add(mk(1),.32,0,0);add(mk(.55),.45,1,0);
       break;}
     case'double':{
       const hw=new Array(m),off=new Array(m);
       for(let i=0;i<m;i++){const t=taper(g.T[i],.2,.3);hw[i]=W*.22*Math.pow(t,.7);off[i]=W*1.9*t*(.7+.4*g.PR[i])}
       const offn=off.map(v=>-v),hwg=off.map(v=>v+W*.9),hwc=hw.map(v=>v*.45);
-      add(ribbonPath(g,hwg,wide(1.4)),.05,0,1);
+      soft(rib(hwg),.9,wide(1.5),.06,STEPS,1);
       add(ribbonPath(g,hw,1,off),.6,0,0);add(ribbonPath(g,hw,1,offn),.6,0,0);
       add(ribbonPath(g,hwc,1,off),.8,1,0);add(ribbonPath(g,hwc,1,offn),.8,1,0);
       break;}
@@ -419,7 +460,7 @@ function buildPasses(st,g,live){
       const hw=new Array(m),o1=new Array(m),o2=new Array(m),per=W*11;
       for(let i=0;i<m;i++){const t=taper(g.T[i],.2,.3),s=g.L*g.T[i];hw[i]=W*.2*Math.pow(t,.7);const v=Math.sin(s*TAU/per)*W*2.4*t*(.7+.4*g.PR[i]);o1[i]=v;o2[i]=-v}
       const hwc=hw.map(v=>v*.45);
-      add(ribbonPath(g,hwR,wide(2.2)),.04,0,1);
+      soft(rib(hwR),.9,wide(2.4),.05,STEPS,1);
       add(ribbonPath(g,hw,1,o1),.6,0,0);add(ribbonPath(g,hw,1,o2),.6,0,0);
       add(ribbonPath(g,hwc,1,o1),.8,1,0);add(ribbonPath(g,hwc,1,o2),.8,1,0);
       break;}
@@ -427,7 +468,7 @@ function buildPasses(st,g,live){
       const dl=W*6.5,per=dl+W*4,ds=g.L/(m-1),hwD=new Array(m);
       for(let i=0;i<m;i++)hwD[i]=W*.75*Math.pow(taper(g.T[i],.15,.3),.4)*(.6+.5*g.PR[i]);
       const mk=k=>{const p=new Path2D();for(let s0=0;s0<g.L;s0+=per){const i0=Math.round(s0/ds),i1=Math.min(m-1,Math.round((s0+dl)/ds));if(i1-i0>=1)ribbonPath(g,hwD,k,null,i0,i1,p)}return p};
-      add(mk(2.8),.045,0,1);add(mk(1.6),.09,0,1);add(mk(1),.55,0,0);add(mk(.45),.8,1,0);
+      soft(mk,1,2.9,.135,8,1);add(mk(1),.55,0,0);add(mk(.45),.8,1,0);
       break;}
     case'air':{
       const hw=new Array(m);
@@ -438,27 +479,27 @@ function buildPasses(st,g,live){
       const Rm=W*1.8,rec=[];
       along(g,W*3.3,i=>{rec.push([g.X[i],g.Y[i],Rm*Math.pow(taper(g.T[i],.12,.25),.5)*(.65+.5*g.PR[i])])});
       const mk=k=>{const p=new Path2D();for(const[x,y,r]of rec){const th=r*.16*k,o=r+th,n=Math.max(r*.05,r-th);p.moveTo(x+o,y);p.arc(x,y,o,0,TAU);p.moveTo(x+n,y);p.arc(x,y,n,0,TAU,true)}return p};
-      add(mk(5),.04,0,1);add(mk(2.8),.08,0,1);add(mk(1),.6,0,0);add(mk(.4),.85,1,0);
+      soft(mk,1,5.2,.12,9,1);add(mk(1),.6,0,0);add(mk(.4),.85,1,0);
       break;}
     case'feather':{
       const Lb=W*4.6,a=Math.PI/3.1,ca=Math.cos(a),sa=Math.sin(a),rec=[],hair=new Array(m);
       along(g,W*1.7,i=>{const t=clamp(g.T[i],.001,.999);rec.push([g.X[i],g.Y[i],g.NY[i],-g.NX[i],g.NX[i],g.NY[i],Lb*Math.pow(Math.sin(Math.PI*t),.7)*(.6+.5*g.PR[i])])});
       const mk=k=>{const p=new Path2D();for(const[x,y,tx,ty,nx,ny,len]of rec)for(const sd of[1,-1]){const dx=tx*ca+nx*sa*sd,dy=ty*ca+ny*sa*sd,w=W*.22*k;p.moveTo(x-tx*w,y-ty*w);p.lineTo(x+tx*w,y+ty*w);p.lineTo(x+dx*len,y+dy*len);p.closePath()}return p};
       for(let i=0;i<m;i++)hair[i]=W*.13*taper(g.T[i]);
-      add(mk(2.8),.05,0,1);add(mk(1.4),.1,0,1);add(mk(1),.6,0,0);add(ribbonPath(g,hair,1.4),.85,1,0);
+      soft(mk,1,2.9,.15,8,1);add(mk(1),.6,0,0);add(ribbonPath(g,hair,1.4),.85,1,0);
       break;}
     case'calli':{
       const raw=new Array(m),nib=Math.PI/4;
       for(let i=0;i<m;i++){const th=Math.atan2(-g.NX[i],g.NY[i]);raw[i]=W*1.5*taper(g.T[i],.1,.2)*(.14+Math.abs(Math.sin(th-nib)))*(.7+.4*g.PR[i])}
       const hw=smoothArr(raw,6);
-      add(ribbonPath(g,hw,wide(2.6)),.04,0,1);add(ribbonPath(g,hw,wide(1.6)),.08,0,1);add(ribbonPath(g,hw,1),.5,0,0);add(ribbonPath(g,hw,.45),.55,1,0);
+      soft(rib(hw),.9,wide(2.8),.13,STEPS,1);add(ribbonPath(g,hw,1),.5,0,0);add(ribbonPath(g,hw,.45),.55,1,0);
       break;}
     case'spark':{
-      const rr=mulberry(st.seed+31),cn=Math.ceil(m/3)+3,hw=new Array(m);
-      const mkOff=amp=>{const co=[];for(let i=0;i<cn;i++)co.push(rr()*2-1);const o=new Array(m);for(let i=0;i<m;i++){const f=i/3,i0=Math.floor(f),u=f-i0;o[i]=(co[i0]*(1-u)+co[i0+1]*u)*amp*Math.pow(taper(g.T[i],.15,.25),.7)}return o};
+      const rr=mulberry(st.seed+31),cn=Math.ceil(m/7)+3,hw=new Array(m);
+      const mkOff=amp=>{const co=[];for(let i=0;i<cn;i++)co.push(rr()*2-1);const o=new Array(m);for(let i=0;i<m;i++){const f=i/7,i0=Math.floor(f),u0=f-i0,u=(1-Math.cos(Math.PI*u0))/2;o[i]=(co[i0]*(1-u)+co[i0+1]*u)*amp*Math.pow(taper(g.T[i],.15,.25),.7)}return o};
       for(let i=0;i<m;i++)hw[i]=W*.15*Math.pow(taper(g.T[i],.1,.2),.6);
       const hwc=hw.map(v=>v*.45);
-      add(ribbonPath(g,hwR,wide(2.4)),.04,0,1);
+      soft(rib(hwR),.9,wide(2.6),.05,STEPS,1);
       for(let s=0;s<3;s++){const o=mkOff(W*(1.2+s*.8));add(ribbonPath(g,hw,1,o),.5,0,0);add(ribbonPath(g,hwc,1,o),.7,1,0)}
       break;}
   }
@@ -538,7 +579,7 @@ function randomMandala(){
   const n=pick([5,6,7,8,9,10,12]),mirror=Math.random()<.65,pal=PALETTES[Math.floor(Math.random()*PALETTES.length)].stops;
   const mode=pick(['gradient','gradient','gradient','petals','solid']),baseHue=Math.random()*360,step=TAU/n,out=[],layers=Math.floor(R(5,9));
   for(let L=0;L<layers;L++){
-    const type=pick(['swirl','loop','ring','spike','loop']),brush=pick(['ribbon','ribbon','neon','silk','fine','double','wave','star','petal','ring','feather','calli','dash','air','spark','pearl']);
+    const type=pick(['swirl','loop','ring','spike','loop']),brush=pick(['ribbon','ribbon','ribbon','neon','neon','silk','silk','fine','double','wave','calli','air','pearl','feather','star','ring']);
     const th0=R(0,step),dir=Math.random()<.5?1:-1,r1=R(.03,.35),r2=R(.5,.97),A=R(0,.08),k=pick([1,2,3,4]),ph=R(0,TAU);
     const span=step*R(.5,2.6)*dir,Rr=R(.35,.92),la=step*R(.3,.9)*dir,N=120,pts=[];
     for(let i=0;i<N;i++){
@@ -737,7 +778,7 @@ function showResult(){
     $('#resMeta').textContent=`${result.w}×${result.h} · ${result.fmt.toUpperCase()} · ${(result.blob.size/1048576).toFixed(1)} MB`+(result.blob.size>45*1048576?' · Adobe Stock সীমা (৪৫ MB) ছাড়িয়েছে':'');
   }
 }
-$('#saveBtn').onclick=()=>{buildSizes();$('#r-zoom').value=cfg.zoom;$('#o-zoom').textContent=bn(cfg.zoom)+'%';result=null;showResult();$('#bar').hidden=true;modal.hidden=false};
+$('#saveBtn').onclick=()=>{if(!gateOk())return;buildSizes();$('#r-zoom').value=cfg.zoom;$('#o-zoom').textContent=bn(cfg.zoom)+'%';result=null;showResult();$('#bar').hidden=true;modal.hidden=false};
 $('#mClose').onclick=()=>{if(!busy)modal.hidden=true};
 modal.addEventListener('pointerdown',e=>{if(e.target===modal&&!busy)modal.hidden=true});
 $('#r-zoom').oninput=e=>{cfg.zoom=+e.target.value;$('#o-zoom').textContent=bn(cfg.zoom)+'%';result=null;showResult();persist()};
@@ -757,7 +798,7 @@ async function renderExport(S,onProg){
   return c;
 }
 $('#renderBtn').onclick=async()=>{
-  if(busy)return;busy=true;result=null;showResult();
+  if(busy||!gateOk())return;busy=true;result=null;showResult();
   const S=SIZES.find(s=>s.id===cfg.sizeId),bar=$('#bar'),fill=$('#barFill'),btn=$('#renderBtn');
   bar.hidden=false;fill.style.width='3%';btn.disabled=true;btn.textContent='রেন্ডার হচ্ছে…';
   try{
@@ -769,8 +810,9 @@ $('#renderBtn').onclick=async()=>{
     for(const q of[.9,.85,.8]){if(fmt==='jpg'&&blob.size>44*1048576){const b2=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b2)blob=b2}}
     const k=96/Math.max(S.w,S.h),th=document.createElement('canvas');th.width=Math.max(1,Math.round(S.w*k));th.height=Math.max(1,Math.round(S.h*k));th.getContext('2d').drawImage(c,0,0,th.width,th.height);
     c.width=c.height=1;
-    const d=new Date(),pad=n=>String(n).padStart(2,'0');
-    result={blob,w:S.w,h:S.h,fmt,thumb:th,name:`rotno-mandala-${S.w}x${S.h}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.${fmt}`};
+    const rnd=new Uint32Array(2);crypto.getRandomValues(rnd);
+    const num=String(1+rnd[0]%9)+String(rnd[1]%1e9).padStart(9,'0');
+    result={blob,w:S.w,h:S.h,fmt,thumb:th,name:`${num}.${fmt}`};
     fill.style.width='100%';
   }catch(err){
     toast('এই ডিভাইসে এত বড় ছবি তৈরি হয়নি। ছোট সাইজ বেছে আবার চেষ্টা করুন।');
@@ -778,7 +820,7 @@ $('#renderBtn').onclick=async()=>{
   busy=false;btn.disabled=false;showResult();setTimeout(()=>{if(!busy)$('#bar').hidden=true},600);
 };
 $('#dlBtn').onclick=async()=>{
-  if(!result)return;
+  if(!result||!gateOk())return;
   let dl=null;
   try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
   if(dl){
@@ -790,6 +832,16 @@ $('#dlBtn').onclick=async()=>{
   setTimeout(()=>URL.revokeObjectURL(url),30000);toast('ডাউনলোড শুরু হয়েছে ✓');
 };
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- buy me a coffee ---------- */
+{
+  const m=$('#cofModal'),NUM='01965911606';
+  const open=()=>{m.hidden=false},close=()=>{m.hidden=true};
+  $('#cofBtn').onclick=open;$('#cofLink').onclick=()=>{open()};$('#cofClose').onclick=close;
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+  $('#cofCopy').onclick=async()=>{try{await navigator.clipboard.writeText(NUM);toast('নম্বর কপি হয়েছে ✓')}catch(_){toast('নম্বর: '+NUM)}};
+}
 
 /* ---------- boot ---------- */
 const saved=restore();
